@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PricingSection from '@/components/PricingSection';
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import AccordionFAQ from '@/components/AccordionFAQ';
 import JsonLd from '@/components/JsonLd';
@@ -11,15 +12,21 @@ import { buildFAQPage } from '@/lib/schema/faqPage';
 import { signatureTourProduct } from '@/lib/schema/product';
 
 export const metadata = {
-    title: "ATV Tours West Yellowstone | Guided & Passenger-Only | Nomad Yellowstone",
-    description: "Book guided ATV tours 20 minutes from West Yellowstone. Passenger-only: we drive, you enjoy 10,000-ft Continental Divide views. Ages 5+, zero damage deposit. Book direct.",
+    title: "West Yellowstone ATV Tours | Guided & Passenger-Only",
+    description: "Book guided ATV tours 20 min from West Yellowstone. We drive, you enjoy 10,000-ft Continental Divide views. Ages 5+, zero damage deposit. Book 2027 direct.",
     robots: { index: true, follow: true },
     alternates: { canonical: 'https://nomadyellowstone.com/west-yellowstone-atv-tours' },
     openGraph: {
-        title: "ATV Tours West Yellowstone | Guided & Passenger-Only | Nomad Yellowstone",
-        description: "Looking for ATV tours in West Yellowstone? Nomad Yellowstone provides 100% guide-driven, passenger-only backcountry tours just 20 minutes from the West Entrance. Ages 5+.",
+        title: "West Yellowstone ATV Tours | Guided & Passenger-Only",
+        description: "Guided, passenger-only backcountry ATV tours 20 minutes from West Yellowstone. Ages 5+, zero damage deposit.",
         url: 'https://nomadyellowstone.com/west-yellowstone-atv-tours',
         images: [{ url: '/sawtelle.png', width: 1200, height: 630, alt: 'Guided ATV tour 20 minutes from West Yellowstone on Sawtelle Peak' }],
+    },
+    twitter: {
+        card: 'summary_large_image' as const,
+        title: "West Yellowstone ATV Tours | Guided & Passenger-Only",
+        description: "Guided, passenger-only backcountry ATV tours 20 minutes from West Yellowstone. Ages 5+, zero damage deposit.",
+        images: ['/sawtelle.png'],
     },
 };
 
@@ -108,7 +115,7 @@ export default function WestYellowstoneAtvTours() {
                                 </p>
 
                                 <p className="text-sm md:text-base lg:text-lg text-nomad-black/90 max-w-2xl mx-auto leading-relaxed mb-8 font-medium">
-                                    Skip the \$2,500 rental damage deposits, trailer hassles, and stressful trail navigation. Our certified guides pilot custom Can-Am Commander ATVs up to 10,000-foot Continental Divide summits while your family relaxes and takes in the scenery. Basecamp in Island Park, exactly 20 minutes from the West Yellowstone park entrance.
+                                    Skip the $2,500 rental damage deposits, trailer hassles, and stressful trail navigation. Our certified guides pilot custom Can-Am Commander ATVs up to 10,000-foot Continental Divide summits while your family relaxes and takes in the scenery. Basecamp in Island Park, exactly 20 minutes from the West Yellowstone park entrance.
                                 </p>
 
                                 {/* Primary CTAs: Book / Call */}
@@ -353,17 +360,7 @@ export default function WestYellowstoneAtvTours() {
                 </section>
             </main>
 
-            <footer className="py-8 border-t border-white/10 bg-nomad-black font-mono text-xs text-nomad-paper/60 relative z-20 text-center">
-                <div className="container mx-auto px-4 flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <Link href="/" className="hover:text-white transition-colors">[RETURN TO HOME]</Link>
-                    <span>·</span>
-                    <Link href="/yellowstone-atv-tours" className="hover:text-white transition-colors">[YELLOWSTONE ATV TOURS]</Link>
-                    <span>·</span>
-                    <Link href="/rental-vs-guided" className="hover:text-white transition-colors">[RENTAL VS GUIDED]</Link>
-                    <span>·</span>
-                    <Link href="/booking" className="text-accent hover:text-white transition-colors">[BOOK ONLINE]</Link>
-                </div>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

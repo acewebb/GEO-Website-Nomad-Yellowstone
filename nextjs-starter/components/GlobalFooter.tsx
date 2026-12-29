@@ -11,12 +11,12 @@ export default function GlobalFooter() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-nomad-black border-t border-white/10 text-nomad-paper/60 font-mono text-xs">
+        <footer className="bg-nomad-black border-t border-white/10 text-nomad-paper/60 font-mono text-xs relative z-20">
             <div className="container mx-auto px-6 py-12">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
                     {/* Tours */}
                     <div>
-                        <h3 className="text-white font-heading text-sm uppercase tracking-widest mb-4">Tours</h3>
+                        <p className="text-white font-heading text-sm uppercase tracking-widest mb-4">Tours</p>
                         <nav aria-label="Tour pages" className="flex flex-col gap-2">
                             <Link href="/west-yellowstone-atv-tours" className="hover:text-white transition-colors">West Yellowstone ATV Tours</Link>
                             <Link href="/yellowstone-atv-tours" className="hover:text-white transition-colors">Yellowstone ATV Tours</Link>
@@ -29,21 +29,21 @@ export default function GlobalFooter() {
 
                     {/* Plan Your Trip */}
                     <div>
-                        <h3 className="text-white font-heading text-sm uppercase tracking-widest mb-4">Plan Your Trip</h3>
+                        <p className="text-white font-heading text-sm uppercase tracking-widest mb-4">Plan Your Trip</p>
                         <nav aria-label="Trip planning pages" className="flex flex-col gap-2">
-                            <Link href="/rental-vs-guided" className="hover:text-white transition-colors">Rental vs Guided Comparison</Link>
                             <Link href="/things-to-do-island-park" className="hover:text-white transition-colors">Things to Do — Island Park</Link>
                             <Link href="/location" className="hover:text-white transition-colors">How to Get Here (20 Min Away)</Link>
+                            <Link href="/fleet" className="hover:text-white transition-colors">Our Can-Am Fleet</Link>
                             <Link href="/trip-prep" className="hover:text-white transition-colors">Trip Preparation</Link>
-                            <Link href="/safety" className="hover:text-white transition-colors">Safety & Protocols</Link>
+                            <Link href="/safety" className="hover:text-white transition-colors">Safety &amp; Protocols</Link>
                         </nav>
                     </div>
 
-                    {/* About */}
+                    {/* Company */}
                     <div>
-                        <h3 className="text-white font-heading text-sm uppercase tracking-widest mb-4">Company</h3>
+                        <p className="text-white font-heading text-sm uppercase tracking-widest mb-4">Company</p>
                         <nav aria-label="Company pages" className="flex flex-col gap-2">
-                            <Link href="/about" className="hover:text-white transition-colors">Our Story & Guides</Link>
+                            <Link href="/about" className="hover:text-white transition-colors">Our Story &amp; Guides</Link>
                             <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>
                             <Link href="/intel" className="hover:text-white transition-colors">Trip Planning Guides</Link>
                             <Link href="/intel/answers" className="hover:text-white transition-colors">FAQ / Resources</Link>
@@ -52,9 +52,11 @@ export default function GlobalFooter() {
 
                     {/* Contact */}
                     <div>
-                        <h3 className="text-white font-heading text-sm uppercase tracking-widest mb-4">Contact</h3>
+                        <p className="text-white font-heading text-sm uppercase tracking-widest mb-4">Contact</p>
                         <div className="flex flex-col gap-2">
                             <a href="tel:+12087452088" className="hover:text-white transition-colors">(208) 745-2088</a>
+                            <a href="mailto:hq@nomadyellowstone.com" className="hover:text-white transition-colors">hq@nomadyellowstone.com</a>
+                            <span>4292 US Highway 20</span>
                             <span>Island Park, Idaho 83429</span>
                             <span>20 min from West Yellowstone</span>
                             <a

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PricingSection from '@/components/PricingSection';
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import AccordionFAQ from '@/components/AccordionFAQ';
 import JsonLd from '@/components/JsonLd';
@@ -11,10 +12,22 @@ import { buildFAQPage } from '@/lib/schema/faqPage';
 import { signatureTourProduct } from '@/lib/schema/product';
 
 export const metadata = {
-    title: "Yellowstone ATV Tours | Backcountry Tours | Nomad Yellowstone",
-    description: "Book an exclusive Yellowstone ATV tour with Nomad Yellowstone. Explore the deep backcountry near Yellowstone National Park on a guided, passenger-only off-road adventure.",
+    title: "Yellowstone ATV Tours | Guided Backcountry UTV Tours",
+    description: "Book a guided, passenger-only Yellowstone ATV tour 20 min from West Yellowstone. Reach 10,000-ft Continental Divide peaks. Ages 5+, zero damage deposit.",
     robots: { index: true, follow: true },
-    alternates: { canonical: 'https://nomadyellowstone.com/yellowstone-atv-tours' }
+    alternates: { canonical: 'https://nomadyellowstone.com/yellowstone-atv-tours' },
+    openGraph: {
+        title: "Yellowstone ATV Tours | Guided Backcountry UTV Tours",
+        description: "Guided, passenger-only Yellowstone backcountry ATV tours 20 min from West Yellowstone. Ages 5+, zero damage deposit.",
+        url: 'https://nomadyellowstone.com/yellowstone-atv-tours',
+        images: [{ url: '/moody-silhouette.jpg', width: 1200, height: 630, alt: 'Yellowstone backcountry ATV tours with Nomad Yellowstone' }],
+    },
+    twitter: {
+        card: 'summary_large_image' as const,
+        title: "Yellowstone ATV Tours | Guided Backcountry UTV Tours",
+        description: "Guided, passenger-only Yellowstone backcountry ATV tours 20 min from West Yellowstone. Ages 5+, zero damage deposit.",
+        images: ['/moody-silhouette.jpg'],
+    },
 };
 
 const yellowstoneFaqData = [
@@ -37,7 +50,7 @@ export default function YellowstoneAtvTours() {
         "@context": "https://schema.org",
         "@type": "TouristTrip",
         "name": "Guided ATV Tour — Near West Yellowstone",
-        "description": "A 4-hour guided passenger-only ATV tour through the Yellowstone backcountry near the West Yellowstone entrance. Riders are passengers; certified guides drive Can-Am Commander Max XT side-by-sides. Tours access high-elevation backcountry viewpoints inaccessible to standard vehicles. Family-friendly, no off-road experience required.",
+        "description": "A 2–3 hour guided passenger-only ATV tour through the Yellowstone backcountry near the West Yellowstone entrance. Riders are passengers; certified guides drive Can-Am Commander Max XT side-by-sides. Tours access high-elevation backcountry viewpoints inaccessible to standard vehicles. Family-friendly, no off-road experience required.",
         "image": "https://nomadyellowstone.com/sawtelle.png",
         "url": "https://nomadyellowstone.com/yellowstone-atv-tours",
         "touristType": ["Family", "Adventure", "Seniors", "First-time off-road"],
@@ -57,8 +70,8 @@ export default function YellowstoneAtvTours() {
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://nomadyellowstone.com/yellowstone-atv-tours",
-            "validFrom": "2026-05-15",
-            "validThrough": "2026-10-31"
+            "validFrom": "2027-05-15",
+            "validThrough": "2027-10-31"
         },
         "provider": {
             "@type": "LocalBusiness",
@@ -183,9 +196,7 @@ export default function YellowstoneAtvTours() {
                 </section>
             </main>
 
-            <footer className="py-12 border-t border-[rgba(0,0,0,0.2)] font-mono text-xs text-nomad-black/70 relative z-20 text-center">
-                <Link href="/" className="hover:text-nomad-red transition-colors font-bold tracking-widest">[RETURN TO HOME]</Link>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

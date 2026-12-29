@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import AccordionFAQ from '@/components/AccordionFAQ';
 import JsonLd from '@/components/JsonLd';
@@ -8,15 +9,21 @@ import { buildBreadcrumbList } from '@/lib/schema/breadcrumbList';
 import { buildFAQPage } from '@/lib/schema/faqPage';
 
 export const metadata = {
-    title: "ATV Rental vs Guided Tour: West Yellowstone & Island Park | Nomad Yellowstone",
-    description: "Deciding between renting an ATV or booking a guided tour in West Yellowstone and Island Park? Compare damage deposits, driving stress, vehicle liability, family safety, and costs.",
+    title: "ATV Rental vs Guided Tour: West Yellowstone & Island Park",
+    description: "Compare ATV rentals vs. guided passenger-only tours in West Yellowstone & Island Park: damage deposits, liability, kids safety, and true costs.",
     robots: { index: true, follow: true },
     alternates: { canonical: 'https://nomadyellowstone.com/rental-vs-guided' },
     openGraph: {
-        title: "ATV Rental vs Guided Tour: West Yellowstone & Island Park | Nomad Yellowstone",
-        description: "Compare self-drive ATV rentals vs. 100% guided passenger tours near Yellowstone. Understand damage deposits, liability, trail safety, and which option fits your group.",
+        title: "ATV Rental vs Guided Tour: West Yellowstone & Island Park",
+        description: "Compare self-drive ATV rentals vs. 100% guided passenger tours near Yellowstone: damage deposits, liability, trail safety, and costs.",
         url: 'https://nomadyellowstone.com/rental-vs-guided',
         images: [{ url: '/sawtelle.png', width: 1200, height: 630, alt: 'Comparing ATV rentals vs guided tours in Island Park and West Yellowstone' }],
+    },
+    twitter: {
+        card: 'summary_large_image' as const,
+        title: "ATV Rental vs Guided Tour: West Yellowstone & Island Park",
+        description: "Compare self-drive ATV rentals vs. 100% guided passenger tours near Yellowstone.",
+        images: ['/sawtelle.png'],
     },
 };
 
@@ -383,17 +390,7 @@ export default function RentalVsGuidedPage() {
                 </section>
             </main>
 
-            <footer className="py-8 border-t border-white/10 bg-nomad-black font-mono text-xs text-nomad-paper/60 relative z-20 text-center">
-                <div className="container mx-auto px-4 flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <Link href="/" className="hover:text-white transition-colors">[RETURN TO HOME]</Link>
-                    <span>·</span>
-                    <Link href="/west-yellowstone-atv-tours" className="hover:text-white transition-colors">[WEST YELLOWSTONE ATV TOURS]</Link>
-                    <span>·</span>
-                    <Link href="/yellowstone-atv-tours" className="hover:text-white transition-colors">[YELLOWSTONE ATV TOURS]</Link>
-                    <span>·</span>
-                    <Link href="/booking" className="text-accent hover:text-white transition-colors">[BOOK DIRECT]</Link>
-                </div>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

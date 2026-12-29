@@ -33,9 +33,9 @@ export function buildProduct(input: ProductInput) {
       url: input.url,
       priceCurrency: 'USD',
       price: input.price,
-      priceValidUntil: '2026-10-31',
+      priceValidUntil: '2027-10-31',
       availability: 'https://schema.org/InStock',
-      validFrom: '2026-05-15',
+      validFrom: '2027-05-15',
     },
   };
 

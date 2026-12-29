@@ -1,6 +1,9 @@
 /**
  * Sitewide LocalBusiness / TouristAttraction JSON-LD schema.
  * Injected once in the root layout.
+ * Note: Self-serving reviews/aggregateRating are intentionally omitted here to comply
+ * with Google's Review Snippet guidelines and avoid duplicate aggregateRating errors
+ * on pages that also render Product schema.
  */
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -10,7 +13,7 @@ export const localBusinessSchema = {
   description:
     'Guided passenger-only ATV and UTV tours in Island Park, Idaho, 20 minutes from the West Yellowstone entrance. Built for families, seniors, and non-drivers who want backcountry access without driving themselves.',
   url: 'https://nomadyellowstone.com',
-  logo: 'https://nomadyellowstone.com/logo.png',
+  logo: 'https://nomadyellowstone.com/nomad-logo.png',
   image: 'https://nomadyellowstone.com/sawtelle.png',
   telephone: '+12087452088',
   email: 'hq@nomadyellowstone.com',
@@ -40,35 +43,8 @@ export const localBusinessSchema = {
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '08:00',
       closes: '19:00',
-      validFrom: '2026-05-15',
-      validThrough: '2026-10-31',
-    },
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '3',
-    bestRating: '5',
-    worstRating: '1',
-  },
-  review: [
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'James D.' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5' },
-      reviewBody: 'My teenage kids put their phones down. Guide knew every peak and every flower.',
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Sarah L.' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5' },
-      reviewBody: 'We saw a grizzly bear on the Morning Scout tour!',
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Mike K.' },
-      reviewRating: { '@type': 'Rating', ratingValue: '5' },
-      reviewBody: 'Being driven was so relaxing. We just enjoyed the views.',
+      validFrom: '2027-05-15',
+      validThrough: '2027-10-31',
     },
   ],
   sameAs: [

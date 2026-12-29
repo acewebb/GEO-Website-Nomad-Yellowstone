@@ -2,6 +2,7 @@ import React from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import AccordionFAQ from '@/components/AccordionFAQ';
 import { Metadata } from 'next';
@@ -10,20 +11,20 @@ import { buildBreadcrumbList } from '@/lib/schema/breadcrumbList';
 import { buildFAQPage } from '@/lib/schema/faqPage';
 
 export const metadata: Metadata = {
-    title: "Things to Do in Island Park, Idaho — A Local's Guide",
-    description: "Everything to do in Island Park, Idaho — ATV trails, wildlife, fishing, hiking, scenic drives, and family activities near West Yellowstone. Updated for 2026.",
+    title: "Things to Do in Island Park, Idaho (2027 Local Guide)",
+    description: "Best things to do in Island Park, ID — guided ATV tours, Henry's Fork fishing, Mesa Falls, wildlife viewing, and Yellowstone day trips. Updated for 2027.",
     robots: { index: true, follow: true },
     alternates: { canonical: 'https://nomadyellowstone.com/things-to-do-island-park' },
     openGraph: {
-        title: "Things to Do in Island Park, Idaho — A Local's Complete Guide",
-        description: "Everything to do in Island Park, Idaho — ATV trails, wildlife, fishing, hiking, scenic drives, and family activities near West Yellowstone. Updated for 2026.",
+        title: "Things to Do in Island Park, Idaho (2027 Local Guide)",
+        description: "Best things to do in Island Park, ID — guided ATV tours, Henry's Fork fishing, Mesa Falls, wildlife viewing, and Yellowstone day trips. Updated for 2027.",
         url: 'https://nomadyellowstone.com/things-to-do-island-park',
         images: [{ url: '/sawtelle.png', width: 1200, height: 630, alt: 'Things to do in Island Park Idaho near West Yellowstone' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: "Things to Do in Island Park, Idaho — A Local's Complete Guide",
-        description: "Everything to do in Island Park, Idaho — ATV trails, wildlife, fishing, hiking, scenic drives, and family activities near West Yellowstone. Updated for 2026.",
+        title: "Things to Do in Island Park, Idaho (2027 Local Guide)",
+        description: "Best things to do in Island Park, ID — guided ATV tours, Henry's Fork fishing, Mesa Falls, wildlife viewing, and Yellowstone day trips.",
         images: ['/sawtelle.png'],
     },
 };
@@ -173,14 +174,14 @@ export default function ThingsToDoIslandPark() {
                                     <span className="text-nomad-red font-light">Island Park, Idaho</span>
                                 </h1>
                                 <p className="text-nomad-black/80 text-sm md:text-base max-w-3xl mx-auto leading-relaxed mb-4">
-                                    A Local&apos;s Guide — Updated for 2026
+                                    A Local&apos;s Guide — Updated for 2027
                                 </p>
                             </div>
                         </FadeIn>
                     </div>
                     <div className="relative w-full h-[30vh] md:h-[45vh] flex flex-col max-w-5xl mx-auto p-4 md:px-6">
                         <div className="relative w-full h-full bg-nomad-black rounded-sm overflow-hidden shadow-2xl border border-white/5">
-                            <Image src="/sawtelle.png" alt="Backcountry views from Island Park Idaho near Yellowstone National Park" fill className="object-cover grayscale contrast-125" />
+                            <Image src="/sawtelle.png" alt="Backcountry views from Island Park Idaho near Yellowstone National Park" fill priority sizes="(max-width: 768px) 100vw, 1024px" className="object-cover grayscale contrast-125" />
                             <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.6)] z-10 pointer-events-none"></div>
                         </div>
                     </div>
@@ -246,7 +247,7 @@ export default function ThingsToDoIslandPark() {
 
                                 {section.showImage && (
                                     <div className="relative w-full h-64 md:h-80 mb-8 bg-nomad-black rounded-sm overflow-hidden shadow-xl">
-                                        <Image src="/sawtelle.png" alt="Guided passenger-only ATV tour through Island Park Idaho backcountry near Yellowstone" fill className="object-cover" />
+                                        <Image src="/sawtelle.png" alt="Guided passenger-only ATV tour through Island Park Idaho backcountry near Yellowstone" fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                                         <div className="absolute bottom-4 left-4 right-4 z-10">
                                             <p className="text-white font-mono text-xs tracking-widest uppercase">Passenger-Only · Guided · Ages 5+</p>
@@ -289,7 +290,7 @@ export default function ThingsToDoIslandPark() {
 
                 {/* FINAL CTA */}
                 <section className="py-24 relative flex items-center justify-center overflow-hidden z-10 border-t border-[rgba(0,0,0,0.1)]">
-                    <Image src="/sawtelle.png" alt="Professional Nomad Yellowstone guide driving a Can-Am Commander ATV in Island Park Idaho backcountry" fill className="object-cover opacity-15 mix-blend-multiply" />
+                    <Image src="/sawtelle.png" alt="Sawtelle Peak backcountry overlook in Island Park, Idaho" fill sizes="100vw" className="object-cover opacity-15 mix-blend-multiply" />
                     <div className="absolute inset-0 bg-gradient-to-t from-nomad-paper via-transparent to-transparent opacity-50 pointer-events-none"></div>
                     <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
                         <FadeIn>
@@ -310,17 +311,7 @@ export default function ThingsToDoIslandPark() {
                 </section>
             </main>
 
-            <footer className="py-12 border-t border-[rgba(0,0,0,0.2)] font-mono text-xs text-nomad-black/70 relative z-20 text-center">
-                <div className="container mx-auto px-6">
-                    <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-bold mb-6">
-                        <Link href="/" className="hover:text-nomad-red transition-colors">[HOME]</Link>
-                        <Link href="/island-park-atv-tours" className="hover:text-nomad-red transition-colors">[ISLAND PARK ATV TOURS]</Link>
-                        <Link href="/intel" className="hover:text-nomad-red transition-colors">[JOURNAL]</Link>
-                        <Link href="/booking" className="text-nomad-red hover:text-black transition-colors">[BOOK NOW]</Link>
-                    </div>
-                    <p className="text-nomad-black/40 text-[10px] tracking-widest">NOMAD YELLOWSTONE // ISLAND PARK, ID // EST. 2026</p>
-                </div>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

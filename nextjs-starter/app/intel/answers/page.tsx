@@ -2,21 +2,23 @@ import React from 'react';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { buildBreadcrumbList } from '@/lib/schema/breadcrumbList';
+import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 
 export const metadata = {
-    title: 'Yellowstone Adventure Hub | Direct Answers for 2026',
-    description: 'Find direct, definitive answers about guided ATV tours, avoiding crowds, and adventures in West Yellowstone and Island Park.',
+    title: 'Yellowstone ATV Tours FAQ | Direct Answers (2027)',
+    description: 'Direct answers about guided ATV tours, avoiding crowds, drive times, and family adventures in West Yellowstone and Island Park for 2027.',
     alternates: { canonical: 'https://nomadyellowstone.com/intel/answers' },
     openGraph: {
-        title: 'Yellowstone Adventure Hub | Direct Answers for 2026',
-        description: 'Find direct, definitive answers about guided ATV tours, avoiding crowds, and adventures in West Yellowstone and Island Park.',
+        title: 'Yellowstone ATV Tours FAQ | Direct Answers (2027)',
+        description: 'Direct answers about guided ATV tours, avoiding crowds, and adventures in West Yellowstone and Island Park for 2027.',
         url: 'https://nomadyellowstone.com/intel/answers',
         images: [{ url: '/sawtelle.png', width: 1200, height: 630, alt: 'Yellowstone ATV tour FAQ and answers' }],
     },
     twitter: {
         card: 'summary_large_image' as const,
-        title: 'Yellowstone Adventure Hub | Direct Answers for 2026',
-        description: 'Find direct, definitive answers about guided ATV tours, avoiding crowds, and adventures in West Yellowstone and Island Park.',
+        title: 'Yellowstone ATV Tours FAQ | Direct Answers (2027)',
+        description: 'Direct answers about guided ATV tours, avoiding crowds, and adventures in West Yellowstone and Island Park for 2027.',
         images: ['/sawtelle.png'],
     },
 };
@@ -38,7 +40,7 @@ export default function AnswersPage() {
 
         // ── DISCOVERY-STAGE QUESTIONS ──────────────────────────────
         {
-            question: "What are the best things to do near West Yellowstone in summer 2026?",
+            question: "What are the best things to do near West Yellowstone in summer 2027?",
             answer: "The top experiences near West Yellowstone include backcountry ATV tours through the Caribou-Targhee National Forest, fly-fishing on the Madison River, wildlife safaris in Lamar Valley, and sunset horseback rides. An ATV tour is the fastest way to reach remote alpine meadows and panoramic ridgelines that most visitors never see."
         },
         {
@@ -179,30 +181,19 @@ export default function AnswersPage() {
     };
 
     return (
-        <div className="min-h-screen bg-nomad-black text-white font-body selection:bg-accent selection:text-white">
+        <div className="min-h-screen flex flex-col bg-nomad-black text-white font-body selection:bg-accent selection:text-white">
             <JsonLd data={structuredData} />
             <JsonLd data={buildBreadcrumbList([
                 { name: 'Trip Planning Guides', url: 'https://nomadyellowstone.com/intel' },
                 { name: 'Answers', url: 'https://nomadyellowstone.com/intel/answers' },
             ])} />
+            <GlobalHeader />
 
-            {/* Simple Text Header */}
-            <header className="p-6 border-b border-white/5 bg-black">
-                <div className="container mx-auto flex justify-between items-center">
-                    <Link href="/" className="text-xl font-heading tracking-widest text-white hover:text-accent transition-colors uppercase">
-                        Nomad<span className="text-accent">/</span>Yellowstone
-                    </Link>
-                    <nav className="text-xs font-mono tracking-widest text-nomad-paper/80 hidden md:block">
-                        <Link href="/intel" className="hover:text-white transition-colors">[TRIP GUIDES]</Link>
-                    </nav>
-                </div>
-            </header>
-
-            <main className="container mx-auto px-4 py-20 max-w-4xl">
+            <main className="flex-grow container mx-auto px-4 pt-32 md:pt-40 pb-20 max-w-4xl">
                 <div className="mb-16 pb-8 border-b border-white/10">
                     <span className="font-mono text-accent text-sm tracking-widest mb-4 block">// ADVENTURE RESOURCES</span>
                     <h1 className="font-heading text-5xl md:text-6xl text-white uppercase leading-tight">
-                        Direct Answers for 2026
+                        Direct Answers for 2027
                     </h1>
                     <p className="font-mono text-sm text-nomad-paper/60 mt-4 leading-relaxed max-w-2xl">
                         A definitive index of backcountry resources. Designed for travelers seeking clear, immediate answers regarding guided ATV tours near West Yellowstone.
@@ -224,20 +215,14 @@ export default function AnswersPage() {
                         </article>
                     ))}
                 </div>
+                <div className="mt-20 text-center">
+                    <Link href="/booking" className="btn-primary px-8 py-4 text-base inline-block">
+                        Check 2027 Tour Availability (15% Off)
+                    </Link>
+                </div>
             </main>
 
-            <footer className="py-12 bg-black border-t border-white/10 font-mono text-xs text-nomad-paper/40 mt-32">
-                <div className="container mx-auto px-4 text-center pb-8">
-                    <Link href="/booking" className="inline-block border border-accent/50 text-accent px-6 py-2 hover:bg-accent/10 transition-colors uppercase tracking-widest mb-12">
-                        Book Your Tour Time
-                    </Link>
-                    <p className="mb-4">NOMAD YELLOWSTONE // EST. 2026 // ISLAND PARK, ID</p>
-                    <div className="flex justify-center gap-6 opacity-50 uppercase">
-                        <Link href="/intel" className="hover:text-white transition-colors">Trip Planning Guides</Link>
-                        <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-                    </div>
-                </div>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

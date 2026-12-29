@@ -3,25 +3,69 @@
 import React, { Suspense, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { sendGtag, trackEvent } from '@/lib/analytics';
+import GlobalFooter from '@/components/GlobalFooter';
 
 function SuccessContent() {
     const searchParams = useSearchParams();
     const sessionId = searchParams.get('session_id');
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const sendConversion = () => {
-                const gtag = (window as any).gtag;
-                if (typeof gtag === 'function') {
-                    gtag('event', 'conversion', {
-                        'send_to': 'AW-18195711733/WkTzCJew37UcEPWNsuRD',
-                        'value': 1.0,
-                        'currency': 'USD',
-                        'transaction_id': sessionId || ''
-                    });
-                }
-            };
-            sendConversion();
+        if (typeof window === 'undefined' || !sessionId) return;
+
+        const trackedKey = `nomad_conversion_tracked_${sessionId}`;
+        try {
+            if (sessionStorage.getItem(trackedKey)) return;
+        } catch {
+            // Continue if sessionStorage is unavailable
+        }
+
+        let purchaseValue = 152;
+        let seats = 1;
+        let tourId = 'signature-tour';
+        let tourName = 'Signature Guided ATV Tour';
+        let pricePerSeat = 152;
+
+        try {
+            const pendingRaw = sessionStorage.getItem('nomad_pending_checkout');
+            if (pendingRaw) {
+                const pending = JSON.parse(pendingRaw);
+                if (typeof pending.value === 'number' && pending.value > 0) purchaseValue = pending.value;
+                if (typeof pending.seats === 'number' && pending.seats > 0) seats = pending.seats;
+                if (pending.tourId) tourId = pending.tourId;
+                if (pending.tourName) tourName = pending.tourName;
+                if (typeof pending.pricePerSeat === 'number' && pending.pricePerSeat > 0) pricePerSeat = pending.pricePerSeat;
+                sessionStorage.removeItem('nomad_pending_checkout');
+            }
+        } catch {
+            // Ignore storage errors
+        }
+
+        // Fire Google Ads conversion with verified session_id & real value
+        sendGtag('event', 'conversion', {
+            send_to: 'AW-18195711733/WkTzCJew37UcEPWNsuRD',
+            value: purchaseValue,
+            currency: 'USD',
+            transaction_id: sessionId,
+        });
+
+        // Fire GA4 purchase key event with revenue & item details
+        trackEvent('purchase', {
+            transaction_id: sessionId,
+            value: purchaseValue,
+            currency: 'USD',
+            items: [{
+                item_id: tourId,
+                item_name: tourName,
+                price: pricePerSeat,
+                quantity: seats,
+            }],
+        });
+
+        try {
+            sessionStorage.setItem(trackedKey, '1');
+        } catch {
+            // Ignore storage errors
         }
     }, [sessionId]);
 
@@ -53,7 +97,7 @@ function SuccessContent() {
             )}
 
             <div className="space-y-4">
-                <h3 className="font-mono text-xs text-nomad-paper/50 uppercase tracking-widest mb-4">// Next Steps</h3>
+                <h2 className="font-mono text-xs text-nomad-paper/50 uppercase tracking-widest mb-4">// Next Steps</h2>
                 <div className="text-left space-y-3 max-w-sm mx-auto mb-8">
                     <div className="flex items-start gap-3">
                         <span className="font-mono text-accent text-xs mt-0.5">[01]</span>
@@ -112,12 +156,7 @@ export default function SuccessPage() {
                 </Suspense>
             </main>
 
-            <footer className="py-12 bg-black border-t border-white/10 font-mono text-xs text-nomad-paper/40 mt-auto">
-                <div className="container mx-auto px-4 text-center">
-                    <p className="mb-2">Questions? Call <a href="tel:+12087452088" className="text-accent hover:text-white transition-colors">(208) 745-2088</a></p>
-                    <p className="mb-4">NOMAD YELLOWSTONE // EST. 2026 // ISLAND PARK, ID</p>
-                </div>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

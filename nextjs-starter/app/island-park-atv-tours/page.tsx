@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PricingSection from '@/components/PricingSection';
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import AccordionFAQ from '@/components/AccordionFAQ';
 import JsonLd from '@/components/JsonLd';
@@ -11,10 +12,22 @@ import { buildFAQPage } from '@/lib/schema/faqPage';
 import { signatureTourProduct } from '@/lib/schema/product';
 
 export const metadata = {
-    title: "Island Park ATV Tours | Nomad Yellowstone",
-    description: "Experience the best guided ATV tours in Island Park, Idaho. Passenger-only off-road adventures near West Yellowstone. Book your Island Park ATV tour today.",
+    title: "Island Park ATV Tours | Guided & Passenger-Only | Nomad",
+    description: "Guided, passenger-only ATV tours in Island Park, Idaho — 20 minutes from West Yellowstone. Ages 5+, zero damage deposit, professional guides. Book 2027 direct.",
     robots: { index: true, follow: true },
-    alternates: { canonical: 'https://nomadyellowstone.com/island-park-atv-tours' }
+    alternates: { canonical: 'https://nomadyellowstone.com/island-park-atv-tours' },
+    openGraph: {
+        title: "Island Park ATV Tours | Guided & Passenger-Only | Nomad",
+        description: "Guided, passenger-only ATV tours in Island Park, Idaho — 20 minutes from West Yellowstone. Ages 5+, zero damage deposit.",
+        url: 'https://nomadyellowstone.com/island-park-atv-tours',
+        images: [{ url: '/sawtelle.png', width: 1200, height: 630, alt: 'Guided ATV tours in Island Park, Idaho with Nomad Yellowstone' }],
+    },
+    twitter: {
+        card: 'summary_large_image' as const,
+        title: "Island Park ATV Tours | Guided & Passenger-Only | Nomad",
+        description: "Guided, passenger-only ATV tours in Island Park, Idaho — 20 minutes from West Yellowstone. Ages 5+, zero damage deposit.",
+        images: ['/sawtelle.png'],
+    },
 };
 
 const islandParkFaqData = [
@@ -37,7 +50,7 @@ export default function IslandParkAtvTours() {
         "@context": "https://schema.org",
         "@type": "TouristTrip",
         "name": "Guided ATV Tour — Island Park, Idaho",
-        "description": "A 4-hour guided passenger-only ATV tour through the Island Park, Idaho backcountry. Riders are passengers; certified guides drive Can-Am Commander Max XT side-by-sides. Tours access high-elevation backcountry viewpoints inaccessible to standard vehicles. Family-friendly, no off-road experience required.",
+        "description": "A 2–3 hour guided passenger-only ATV tour through the Island Park, Idaho backcountry. Riders are passengers; certified guides drive Can-Am Commander Max XT side-by-sides. Tours access high-elevation backcountry viewpoints inaccessible to standard vehicles. Family-friendly, no off-road experience required.",
         "image": "https://nomadyellowstone.com/sawtelle.png",
         "url": "https://nomadyellowstone.com/island-park-atv-tours",
         "touristType": ["Family", "Adventure", "Seniors", "First-time off-road"],
@@ -57,8 +70,8 @@ export default function IslandParkAtvTours() {
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://nomadyellowstone.com/island-park-atv-tours",
-            "validFrom": "2026-05-15",
-            "validThrough": "2026-10-31"
+            "validFrom": "2027-05-15",
+            "validThrough": "2027-10-31"
         },
         "provider": {
             "@type": "LocalBusiness",
@@ -143,9 +156,7 @@ export default function IslandParkAtvTours() {
                 </section>
             </main>
 
-            <footer className="py-12 border-t border-[rgba(0,0,0,0.2)] font-mono text-xs text-nomad-black/70 relative z-20 text-center">
-                <Link href="/" className="hover:text-nomad-red transition-colors font-bold tracking-widest">[RETURN TO HOME]</Link>
-            </footer>
+            <GlobalFooter />
         </div>
     );
 }

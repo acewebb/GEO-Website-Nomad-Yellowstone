@@ -16,9 +16,9 @@ interface BlogImageProps {
 }
 
 export default function BlogImage({ src, alt, className = '', priority = false }: BlogImageProps) {
-    // Convert .png references to .webp if a webp version exists in /blog/
-    const optimizedSrc = src.includes('/blog/') && src.endsWith('.png')
-        ? src.replace('.png', '.webp')
+    // Only rewrite nomad-atv-adventure-*.png references which have verified .webp siblings
+    const optimizedSrc = /\/blog\/nomad-atv-adventure-\d+\.png$/i.test(src)
+        ? src.replace(/\.png$/i, '.webp')
         : src;
 
     return (

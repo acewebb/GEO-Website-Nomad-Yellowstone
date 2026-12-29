@@ -28,7 +28,7 @@ export function buildArticle(input: ArticleInput) {
       name: 'Nomad Yellowstone',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://nomadyellowstone.com/logo.png', // TODO: confirm logo path exists at this URL
+        url: 'https://nomadyellowstone.com/nomad-logo.png',
       },
     },
     datePublished: input.datePublished,

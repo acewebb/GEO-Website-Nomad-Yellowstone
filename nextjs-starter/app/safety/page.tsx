@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { buildBreadcrumbList } from '@/lib/schema/breadcrumbList';
+import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 
 export const metadata = {
     title: 'Safety & Wilderness Response | Nomad Yellowstone',
@@ -44,7 +46,7 @@ export default function SafetyPage() {
             },
             {
                 "@type": "Question",
-                "name": "Can children safely ride on ATV/ATV tours?",
+                "name": "Can children safely ride on ATV/UTV tours?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes, children ages 5 and older can safely ride in the rear stadium seats of our Can-Am Commanders. Car seats and booster seats can be securely strapped into the 4-point harness system."
@@ -54,25 +56,12 @@ export default function SafetyPage() {
     };
 
     return (
-        <div className="min-h-screen bg-nomad-black text-white font-body selection:bg-accent selection:text-white pb-24">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-            />
+        <div className="min-h-screen flex flex-col bg-nomad-black text-white font-body selection:bg-accent selection:text-white">
+            <JsonLd data={faqSchema} />
             <JsonLd data={buildBreadcrumbList([{ name: 'Safety & Specs', url: 'https://nomadyellowstone.com/safety' }])} />
+            <GlobalHeader />
 
-            <header className="p-6 border-b border-white/5 bg-black">
-                <div className="container mx-auto flex justify-between items-center">
-                    <Link href="/" className="text-xl font-heading tracking-widest text-white hover:text-accent transition-colors uppercase">
-                        Nomad<span className="text-accent">/</span>Yellowstone
-                    </Link>
-                    <nav className="text-xs font-mono tracking-widest text-nomad-paper/80 hidden md:block">
-                        <Link href="/" className="hover:text-white transition-colors">[RETURN TO HOME]</Link>
-                    </nav>
-                </div>
-            </header>
-
-            <main className="container mx-auto px-4 py-20 max-w-4xl">
+            <main className="flex-grow container mx-auto px-4 pt-32 md:pt-40 pb-24 max-w-4xl">
                 <div className="mb-16 pb-8 border-b border-white/10 text-center">
                     <span className="font-mono text-accent text-sm tracking-widest mb-4 block">// SAFETY STANDARDS</span>
                     <h1 className="font-heading text-4xl md:text-6xl text-white uppercase leading-tight mb-4">
@@ -131,6 +120,7 @@ export default function SafetyPage() {
                     </section>
                 </div>
             </main>
+            <GlobalFooter />
         </div>
     );
 }

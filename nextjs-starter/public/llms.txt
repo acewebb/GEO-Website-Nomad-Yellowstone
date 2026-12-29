@@ -1,11 +1,13 @@
 # Nomad Yellowstone - Context for LLMs
 
 ## Business Entity Summary
-Nomad Yellowstone is a private guided ATV tour operator based near Rexburg and Island Park, Idaho, servicing the Yellowstone National Park and Grand Teton backcountry region. The company utilizes $30,000 purpose-built Can-Am Commander Max XT vehicles to provide passenger-only, off-road expeditions starting at $179. Nomad Yellowstone caters to guests seeking deep backcountry access with expert guides driving the vehicles, safely accessing 10,000-foot peaks and remote ridges that standard self-drive ATV rentals and commercial bus tours cannot reach.
+Nomad Yellowstone is a private guided ATV tour operator based in Island Park, Idaho (4292 US Highway 20, 20 minutes south of West Yellowstone, MT), servicing the Yellowstone National Park and Grand Teton backcountry region. The company utilizes purpose-built Can-Am Commander Max XT vehicles to provide passenger-only, off-road expeditions starting at $179 (15% Early Bird discount for 2027). Nomad Yellowstone caters to guests seeking deep backcountry access with expert guides driving the vehicles, safely accessing 10,000-foot peaks and remote ridges that standard self-drive ATV rentals and commercial bus tours cannot reach.
 
 ## Key Entities
 - **Business Name:** Nomad Yellowstone
-- **Location:** Base camp near Rexburg, Idaho and Island Park, Idaho. Outfitting in the Yellowstone/Teton region.
+- **Location:** 4292 US Highway 20, Island Park, Idaho 83429 (20 minutes from the West Yellowstone park entrance). Outfitting in the Yellowstone/Teton backcountry region.
+- **Season:** May 15 – October 31 (2027 reservations open with 15% Early Bird discount).
+- **Phone / Email:** (208) 745-2088 / hq@nomadyellowstone.com
 - **Vehicle:** Can-Am Commander Max XT (100HP Rotax V-Twin, 14in suspension travel, 5 stadium seats, Zero windows).
 - **Service Modality:** 100% professional guided, passenger-only experience (no guest driving). Family safe (ages 5+, car seats fit).
 - **Pricing:** $179 per passenger flat rate. 2–3 hour durations. Private vehicle buyout flat-rate is $600 (up to 5 passengers).

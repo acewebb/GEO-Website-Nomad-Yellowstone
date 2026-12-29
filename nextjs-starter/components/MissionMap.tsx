@@ -61,9 +61,10 @@ export default function MissionMap() {
             {/* Background Texture Layers */}
             <div className="absolute inset-0 z-0 opacity-20 mix-blend-screen pointer-events-none">
                 <Image
-                    src="/topo-dark.png"
-                    alt="Topographical map texture"
+                    src="/topo-map.jpg"
+                    alt=""
                     fill
+                    sizes="100vw"
                     className="object-cover"
                 />
             </div>
@@ -128,8 +129,9 @@ export default function MissionMap() {
                         {/* We use a large, desaturated crop of the Sawtelle image as the actual base layer */}
                         <Image
                             src="/sawtelle.png"
-                            alt="Island Park map base"
+                            alt="Island Park backcountry route map base"
                             fill
+                            sizes="(max-width: 768px) 100vw, 66vw"
                             className="object-cover grayscale contrast-125 opacity-30 mix-blend-luminosity"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-nomad-black to-transparent"></div>

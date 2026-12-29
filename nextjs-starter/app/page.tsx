@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PricingSection from '@/components/PricingSection';
 import GlobalHeader from '@/components/GlobalHeader';
+import GlobalFooter from '@/components/GlobalFooter';
 import FadeIn from '@/components/FadeIn';
 import MissionMap from '@/components/MissionMap';
 import AccordionFAQ from '@/components/AccordionFAQ';
@@ -76,44 +77,20 @@ export default function Home() {
     }
   };
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://nomadyellowstone.com/#business",
-    "name": "Nomad Yellowstone",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "3" // TODO: pull current review count from TripAdvisor
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "James D." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-        "reviewBody": "My teenage kids put their phones down. Guide knew every peak and every flower."
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Sarah L." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-        "reviewBody": "We saw a grizzly bear on the Morning Scout tour!"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Mike K." },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-        "reviewBody": "Being driven was so relaxing. We just enjoyed the views."
-      }
-    ]
-  };
+  const marqueePhotos = [
+    { src: "/creek_bw_film.png", alt: "Guided Can-Am Commander crossing a backcountry creek in Island Park, Idaho" },
+    { src: "/utv-muddy-tire.jpg", alt: "Close-up of Can-Am Commander off-road tire on rugged Island Park backcountry trail" },
+    { src: "/moody-silhouette.jpg", alt: "Passenger-only ATV tour ascending a misty Continental Divide ridge near Yellowstone" },
+    { src: "/creek_bw_film.png", alt: "Backcountry stream crossing on a Nomad Yellowstone guided UTV expedition" },
+    { src: "/utv-muddy-tire.jpg", alt: "High-clearance UTV suspension navigating rocky Caribou-Targhee forest trails" },
+    { src: "/moody-silhouette.jpg", alt: "Evening views along the Continental Divide outside West Yellowstone" },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col font-body bg-background text-foreground selection:bg-accent selection:text-white overflow-x-hidden">
       <JsonLd data={websiteSchema} />
       <JsonLd data={buildFAQPage(faqData)} />
       <JsonLd data={signatureTourProduct} />
-      <JsonLd data={organizationSchema} />
 
       {/* Navigation Header */}
       <GlobalHeader />
@@ -174,17 +151,7 @@ export default function Home() {
             <div className="flex-grow relative w-full flex flex-row">
               <div className="flex flex-row h-full min-w-full group">
                 <div className="animate-marquee flex flex-row shrink-0 gap-8 pr-8 h-full">
-                  {[
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg",
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg",
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg"
-                  ].map((src, idx) => (
+                  {marqueePhotos.map((photo, idx) => (
                     <div key={idx} className="relative h-full aspect-[4/3] sm:aspect-[3/2] flex-shrink-0 bg-nomad-black p-3 sm:p-5 flex flex-col gap-3 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-xl">
                       {/* Top film margin */}
                       <div className="relative w-full h-8 sm:h-12 flex-shrink-0 flex justify-between items-center overflow-hidden">
@@ -195,7 +162,7 @@ export default function Home() {
 
                       {/* Image */}
                       <div className="flex-grow w-full relative">
-                        <Image src={src} alt="Guide driving Can-Am Commander ATV in Island Park backcountry near Yellowstone during a passenger-only tour." fill className="object-cover grayscale contrast-125" sizes="(max-width: 768px) 100vw, 50vw" />
+                        <Image src={photo.src} alt={photo.alt} fill priority={idx < 3} className="object-cover grayscale contrast-125" sizes="(max-width: 768px) 80vw, 40vw" />
                         <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.6)] z-10 pointer-events-none"></div>
                       </div>
 
@@ -209,36 +176,26 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="animate-marquee flex flex-row shrink-0 gap-8 pr-8 h-full" aria-hidden="true">
-                  {[
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg",
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg",
-                    "/creek_bw_film.png",
-                    "/utv-muddy-tire.jpg",
-                    "/moody-silhouette.jpg"
-                  ].map((src, idx) => (
+                  {marqueePhotos.map((photo, idx) => (
                     <div key={`dup-${idx}`} className="relative h-full aspect-[4/3] sm:aspect-[3/2] flex-shrink-0 bg-nomad-black p-3 sm:p-5 flex flex-col gap-3 shadow-2xl border border-white/5 rounded-xl">
                       {/* Top film margin */}
                       <div className="relative w-full h-8 sm:h-12 flex-shrink-0 flex justify-between items-center overflow-hidden">
                         <div className="absolute inset-0 z-0 opacity-80" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cmask id='m'%3E%3Crect width='80' height='48' fill='white'/%3E%3Crect x='24' y='14' width='32' height='20' rx='4' fill='black'/%3E%3C/mask%3E%3Crect width='80' height='48' fill='%231a1a1a' mask='url(%23m)'/%3E%3C/svg%3E\")", backgroundRepeat: "repeat-x", backgroundPosition: "center top", backgroundSize: "auto 100%" }}></div>
                         <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] ml-4 mix-blend-screen opacity-90">KODAK 400TX</span>
-                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] mr-4 mix-blend-screen opacity-90">{`00:00:${(15 + (idx + 9) * 3).toString().padStart(2, '0')}:${((idx + 9) * 12 + 4).toString().padStart(2, '0')}`}</span>
+                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] mr-4 mix-blend-screen opacity-90">{`00:00:${(15 + (idx + 6) * 3).toString().padStart(2, '0')}:${((idx + 6) * 12 + 4).toString().padStart(2, '0')}`}</span>
                       </div>
 
                       {/* Image */}
                       <div className="flex-grow w-full relative">
-                        <Image src={src} alt="Guide driving Can-Am Commander ATV in Island Park backcountry near Yellowstone during a passenger-only tour." fill className="object-cover grayscale contrast-125" sizes="(max-width: 768px) 100vw, 50vw" />
+                        <Image src={photo.src} alt="" fill className="object-cover grayscale contrast-125" sizes="(max-width: 768px) 80vw, 40vw" />
                         <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.6)] z-10 pointer-events-none"></div>
                       </div>
 
                       {/* Bottom film margin */}
                       <div className="relative w-full h-8 sm:h-12 flex-shrink-0 flex justify-between items-center overflow-hidden">
                         <div className="absolute inset-0 z-0 opacity-80" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cmask id='m'%3E%3Crect width='80' height='48' fill='white'/%3E%3Crect x='24' y='14' width='32' height='20' rx='4' fill='black'/%3E%3C/mask%3E%3Crect width='80' height='48' fill='%231a1a1a' mask='url(%23m)'/%3E%3C/svg%3E\")", backgroundRepeat: "repeat-x", backgroundPosition: "center bottom", backgroundSize: "auto 100%", transform: "scaleY(-1)" }}></div>
-                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] ml-8 mix-blend-screen opacity-90">{10 + idx + 9}</span>
-                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] mr-8 mix-blend-screen opacity-90">{10 + idx + 9}A</span>
+                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] ml-8 mix-blend-screen opacity-90">{10 + idx + 6}</span>
+                        <span className="text-[#a13d2d] font-mono text-[10px] sm:text-xs z-10 font-bold px-2 tracking-[0.2em] mr-8 mix-blend-screen opacity-90">{10 + idx + 6}A</span>
                       </div>
                     </div>
                   ))}
@@ -394,7 +351,7 @@ export default function Home() {
 
         {/* SECTION 7: FINAL CALL */}
         <section className="py-32 relative flex items-center justify-center overflow-hidden z-10 border-t border-[rgba(0,0,0,0.1)]">
-          <Image src="/sawtelle.png" alt="Professional Nomad Yellowstone guide driving a Can-Am Commander ATV through deep backcountry trails in Island Park, Idaho." fill className="object-cover opacity-15 mix-blend-multiply" />
+          <Image src="/sawtelle.png" alt="Sawtelle Peak backcountry overlook in Island Park, Idaho" fill sizes="100vw" className="object-cover opacity-15 mix-blend-multiply" />
           <div className="absolute inset-0 bg-gradient-to-t from-nomad-paper via-transparent to-transparent opacity-50 pointer-events-none"></div>
 
           <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
@@ -416,30 +373,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="py-12 border-t border-[rgba(0,0,0,0.2)] font-mono text-xs text-nomad-black/70 relative z-20">
-        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-1.5 h-1.5 bg-nomad-red rounded-full shadow-[0_0_5px_rgba(184,59,59,0.8)]"></div>
-            <p className="tracking-widest font-bold drop-shadow-sm text-[10px] md:text-xs">SERVING WEST YELLOWSTONE, BIG SKY, ISLAND PARK, & THE GREATER YELLOWSTONE ECOSYSTEM.</p>
-          </div>
-          <div className="flex flex-wrap justify-center md:items-center gap-4 md:gap-8 font-bold text-center">
-            <Link href="/" className="hover:text-nomad-red transition-colors drop-shadow-sm">[HOME]</Link>
-            <Link href="/intel" className="hover:text-nomad-red transition-colors drop-shadow-sm">[TRIP GUIDES]</Link>
-            <Link href="/intel/answers" className="hover:text-nomad-red transition-colors drop-shadow-sm">[RESOURCES]</Link>
-            <Link href="/location" className="hover:text-nomad-red transition-colors drop-shadow-sm">[DIRECTIONS]</Link>
-            <Link href="/safety" className="hover:text-nomad-red transition-colors drop-shadow-sm">[SAFETY & SPECS]</Link>
-            <a href="https://www.tripadvisor.com/AttractionProductReview-g35494-d33307035-Guided_ATV_Adventure_Island_Park_20_Mins_from_West_Yellowstone-Island_Park_Idaho.html" target="_blank" rel="noopener noreferrer" aria-label="Nomad Yellowstone reviews on TripAdvisor" title="Nomad Yellowstone reviews on TripAdvisor" className="hover:text-nomad-red transition-colors drop-shadow-sm">[TRIPADVISOR] <span className="sr-only">Nomad Yellowstone reviews on TripAdvisor</span></a>
-            <Link href="/booking" className="text-nomad-red hover:text-black transition-colors drop-shadow-sm">[BOOK NOW]</Link>
-          </div>
-          <div className="mt-8 flex flex-wrap justify-center items-center gap-4 text-[10px] font-mono text-nomad-black/40 text-center w-full">
-            <Link href="/island-park-atv-tours" className="hover:text-nomad-black transition-colors uppercase">Island Park ATV Tours</Link>
-            <span>|</span>
-            <Link href="/yellowstone-atv-tours" className="hover:text-nomad-black transition-colors uppercase">Yellowstone ATV Tours</Link>
-            <span>|</span>
-            <Link href="/things-to-do-island-park" className="hover:text-nomad-black transition-colors uppercase">Things to Do in Island Park</Link>
-          </div>
-        </div>
-      </footer>
-    </div >
+      <GlobalFooter />
+    </div>
   );
 }

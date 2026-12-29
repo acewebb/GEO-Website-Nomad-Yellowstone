@@ -3,6 +3,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { format, addMonths, subMonths, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, isSameDay, addDays, isBefore, startOfDay } from 'date-fns';
+import { trackEvent } from '@/lib/analytics';
 
 // Compute the next available (bookable) date for 2027 season
 function getNextAvailableDate(disabledDates: Date[]): Date {
@@ -308,6 +309,30 @@ function BookingFormInner() {
                                     });
                                     const data = await res.json();
                                     if (data.success && data.url) {
+                                        const selectedMission = missions.find(m => m.id === missionType);
+                                        const tourLabel = selectedMission ? `${selectedMission.label} (${selectedMission.time})` : missionType;
+                                        trackEvent('begin_checkout', {
+                                            currency: 'USD',
+                                            value: currentPrice,
+                                            tour_date: format(selectedDate, 'yyyy-MM-dd'),
+                                            items: [{
+                                                item_id: missionType,
+                                                item_name: `Signature Guided ATV Tour - ${tourLabel}`,
+                                                price: PRICE_PER_PASSENGER,
+                                                quantity: guestCount,
+                                            }],
+                                        });
+                                        try {
+                                            sessionStorage.setItem('nomad_pending_checkout', JSON.stringify({
+                                                value: currentPrice,
+                                                seats: guestCount,
+                                                tourId: missionType,
+                                                tourName: `Signature Guided ATV Tour - ${tourLabel}`,
+                                                pricePerSeat: PRICE_PER_PASSENGER,
+                                            }));
+                                        } catch {
+                                            // Ignore storage quota / privacy mode errors
+                                        }
                                         window.location.href = data.url;
                                     } else {
                                         setIsSubmitted(false);

@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/posts';
 
+const STATIC_LAST_UPDATED = new Date('2026-12-29T00:00:00Z');
+const LEGAL_LAST_UPDATED = new Date('2026-02-15T00:00:00Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const posts = getAllPosts();
     const baseUrl = 'https://nomadyellowstone.com';
@@ -21,109 +24,109 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
             url: baseUrl,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 1,
         },
         {
             url: `${baseUrl}/booking`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.9,
         },
         {
             url: `${baseUrl}/intel`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/intel/answers`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/about`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.7,
         },
         {
             url: `${baseUrl}/location`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.6,
         },
         {
             url: `${baseUrl}/safety`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.6,
         },
         {
             url: `${baseUrl}/west-yellowstone-atv-tours`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 0.95,
         },
         {
             url: `${baseUrl}/rental-vs-guided`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 0.9,
         },
         {
             url: `${baseUrl}/island-park-atv-tours`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/yellowstone-atv-tours`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/things-to-do-island-park`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.9,
         },
         {
             url: `${baseUrl}/expeditions`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/fleet`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.6,
         },
         {
             url: `${baseUrl}/trip-prep`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.6,
         },
         {
             url: `${baseUrl}/contact`,
-            lastModified: new Date(),
+            lastModified: STATIC_LAST_UPDATED,
             changeFrequency: 'monthly',
             priority: 0.5,
         },
         {
             url: `${baseUrl}/privacy`,
-            lastModified: new Date(),
+            lastModified: LEGAL_LAST_UPDATED,
             changeFrequency: 'yearly',
             priority: 0.1,
         },
         {
             url: `${baseUrl}/terms`,
-            lastModified: new Date(),
+            lastModified: LEGAL_LAST_UPDATED,
             changeFrequency: 'yearly',
             priority: 0.1,
         },
