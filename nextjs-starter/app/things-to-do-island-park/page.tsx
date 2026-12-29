@@ -96,7 +96,7 @@ const sections = [
         content: `Island Park is a world-class fly fishing destination. The Henry's Fork of the Snake River flows directly through the area and is widely considered one of the finest trout streams in North America. Technical dry-fly anglers travel from around the world to fish the Railroad Ranch stretch in Harriman State Park, where large rainbow and cutthroat trout rise to complex hatches in glassy, spring-fed water.\n\nHenry's Lake, just north of Island Park, offers a completely different experience: trophy-sized hybrid cutthroat-rainbow trout in a stunning mountain lake setting. Float tubes and small boats are popular. The lake typically opens in late May and fishes well through September. Whether you're a seasoned fly angler or a family looking for accessible shoreline fishing, Island Park has water to match your skill level. Local fly shops offer guided trips, gear rental, and daily hatch reports.`,
         links: [
             { href: "/intel/henrys-lake-things-to-do", label: "Henry's Lake Area Guide →" },
-            { href: "/intel/things-to-do-island-park-summer", label: "Island Park Summer Activities →" }
+            { href: "/intel/island-park-idaho-guide", label: "Complete Island Park Visitor Guide →" }
         ],
     },
     {

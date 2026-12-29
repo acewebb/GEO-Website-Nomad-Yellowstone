@@ -46,6 +46,57 @@ const nextConfig: NextConfig = {
         destination: '/rental-vs-guided',
         permanent: true,
       },
+      // Keyword cannibalization consolidations (301 to strongest canonical pillars)
+      {
+        source: '/intel/atv-tours-vs-atv-rentals-near-yellowstone',
+        destination: '/rental-vs-guided',
+        permanent: true,
+      },
+      {
+        source: '/intel/guided-atv-tour-vs-rental',
+        destination: '/rental-vs-guided',
+        permanent: true,
+      },
+      {
+        source: '/intel/guided-atv-tour-vs-self-guided-rental',
+        destination: '/rental-vs-guided',
+        permanent: true,
+      },
+      {
+        source: '/intel/three-day-yellowstone-itinerary',
+        destination: '/intel/best-yellowstone-itinerary-3-days',
+        permanent: true,
+      },
+      {
+        source: '/intel/west-yellowstone-vs-island-park',
+        destination: '/intel/west-yellowstone-vs-island-park-home-base',
+        permanent: true,
+      },
+      {
+        source: '/intel/best-time-to-visit-yellowstone',
+        destination: '/intel/best-time-visit-yellowstone-outdoor-activities',
+        permanent: true,
+      },
+      {
+        source: '/intel/corporate-retreats-yellowstone',
+        destination: '/intel/corporate-team-building-west-yellowstone',
+        permanent: true,
+      },
+      {
+        source: '/intel/island-park-idaho-what-to-know',
+        destination: '/intel/island-park-idaho-guide',
+        permanent: true,
+      },
+      {
+        source: '/intel/things-to-do-island-park-summer',
+        destination: '/things-to-do-island-park',
+        permanent: true,
+      },
+      {
+        source: '/intel/best-things-to-do-near-west-yellowstone',
+        destination: '/intel/things-to-do-west-yellowstone',
+        permanent: true,
+      },
     ];
   },
 };
